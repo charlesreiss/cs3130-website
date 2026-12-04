@@ -97,7 +97,7 @@
   page: labhw/sync.html
   comments: needs changes for in-person?
   comments: need .php stuff
-  missing-if-no-feedback: false
+  missing-if-no-feedback: true
   due: 2026-10-07
 
 - name: test 2
@@ -134,7 +134,7 @@
   page: labhw/cache-lab.html
   lab: true
   due: 2026-10-14
-  missing-if-no-feedback: false
+  missing-if-no-feedback: true
 
 - name: pagetable 2 (pre code review)
   short_name: pagetable2
@@ -181,7 +181,7 @@
   short_name: codereview
   page: labhw/code-review.html
   comments: needs submission site link correction
-  missing-if-no-feedback: false
+  missing-if-no-feedback: true
   due: 2026-10-21
 
 - name: pagetable 3 (post code review)
