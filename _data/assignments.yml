@@ -339,7 +339,7 @@
   due: 2026-12-04
   feedback: "extracted*,autograder*"
   xxx-no-late: true
-  missing-if-no-feedback: false
+  missing-if-no-feedback: true
 
 - name: test 5
   short_name: test5
