@@ -40,6 +40,7 @@
   test: true
   released: 2026-09-17
   due: 2026-09-21
+  missing-if-no-feedback: true
   topics:
   - makefiles
   - permissions
@@ -106,6 +107,7 @@
   test: true
   released: 2026-10-08
   due: 2026-10-12
+  missing-if-no-feedback: true
   topics:
   - fork, waitpid, dup2
   - virtual memory
@@ -241,6 +243,7 @@
   test: true
   released: 2026-10-29
   due: 2026-11-02
+  missing-if-no-feedback: true
   topics:
   - set-associative caches
   - TLBs
@@ -319,6 +322,7 @@
   test: true
   released: 2026-11-19
   due: 2026-11-23
+  missing-if-no-feedback: true
   topics:
   - deadlock
   - monitors
@@ -346,6 +350,7 @@
   test: true
   released: 2026-12-04
   due: 2026-12-08
+  missing-if-no-feedback: true
   topics:
   - pipelining
   - out-of-order
