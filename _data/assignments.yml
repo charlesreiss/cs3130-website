@@ -36,6 +36,7 @@
   due: 2026-09-16
 
 - name: test 1
+  short_name: test1
   test: true
   released: 2026-09-17
   due: 2026-09-21
@@ -101,6 +102,7 @@
   due: 2026-10-07
 
 - name: test 2
+  short_name: test2
   test: true
   released: 2026-10-08
   due: 2026-10-12
@@ -235,6 +237,7 @@
 
 
 - name: test 3
+  short_name: test3
   test: true
   released: 2026-10-29
   due: 2026-11-02
@@ -312,6 +315,7 @@
   submit_file: attack.c
 
 - name: test 4
+  short_name: test4
   test: true
   released: 2026-11-19
   due: 2026-11-23
@@ -338,6 +342,7 @@
   missing-if-no-feedback: false
 
 - name: test 5
+  short_name: test5
   test: true
   released: 2026-12-04
   due: 2026-12-08
