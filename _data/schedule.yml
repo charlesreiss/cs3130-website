@@ -1,33 +1,41 @@
-- date: 2026-08-25
+- date: 2027-01-20
+  week: 1
+  no_class: true
+  description: (no lab)
+
+- date: 2027-01-21
   week: 1
   title: introduction / building intro
   reading: "[overview](readings/intro.html)"
   slides_ref:
   - intro
   - logistics
+  - building
   description: |
-    * course outline
+    * briefly --- course overview
     * pointers in C (review?)
+    *  .o, .a, .so files
 
-- date: 2026-08-26
+- date: 2027-01-22
   week: 1
-  no_class: true
-  description: (no lab)
 
-- date: 2026-08-27
-  week: 1
+- date: 2027-01-26
+  week: 2
   title: building
   reading: "[compilation](readings/compilation.html)"
   slides_ref:
   - building
   description: |
-    *  .o, .a, .so files
     *  dynamic and static linking
+    *  make
+       *  rules
 
-- date: 2026-08-28
-  week: 1
+- date: 2027-01-27
+  week: 2
+  no_class: true
+  description: (no lab)
 
-- date: 2026-09-01
+- date: 2027-01-28
   week: 2
   title: make
   reading: "[makefiles](readings/make.html), [accounts](readings/accounts.html), [POSIX permissions](readings/permissions.html)"
@@ -35,16 +43,14 @@
   - building
   - accounts
   description: |
-    *  make
-       *  rules
+    *  make (finish, if needed)
     *  system call idea, user IDs
 
-- date: 2026-09-02
+- date: 2027-01-29
   week: 2
-  lab: true
 
-- date: 2026-09-03
-  week: 2
+- date: 2027-02-02
+  week: 3
   title: accounts 1
   reading: "[accounts](readings/accounts.html), [POSIX permissions](readings/permissions.html)"
   slides_ref:
@@ -54,10 +60,11 @@
     *  POSIX permissions, briefly
     *  access control lists
 
-- date: 2026-09-04
-  week: 2
+- date: 2027-02-03
+  week: 3
+  lab: true
 
-- date: 2026-09-08
+- date: 2027-02-04
   week: 3
   title: accounts 2 / exceptions 1
   reading: "[kernel](readings/kernel.html) §1-2.2, 2.3.1.1, 2.4, 3, 4"
@@ -65,20 +72,17 @@
   - accounts
   - kernel
   description: |
-    (add deadline)
- 
     *  set-user-ID, sudo is not kernel mode
     *  kernel mode
     *  system calls
     *  memory protection (start)
 
 
-- date: 2026-09-09
+- date: 2027-02-05
   week: 3
-  lab: true
 
-- date: 2026-09-10
-  week: 3
+- date: 2027-02-09
+  week: 4
   title: exceptions 2 / processes 1
   reading: "[threads](readings/thread.html) §1-4"
   slides_ref:
@@ -92,10 +96,11 @@
     *  creating new processes (start)
        *  fork
 
-- date: 2026-09-11
-  week: 3
+- date: 2027-02-10
+  week: 4
+  lab: true
 
-- date: 2026-09-15
+- date: 2027-02-11
   week: 4
   title: "processes 2"
   reading: "[threads](readings/thread.html) §1-4"
@@ -106,13 +111,14 @@
        *  exec*
     *  wait
 
-
-- date: 2026-09-16
+- date: 2027-02-12
   week: 4
-  lab: true
 
-- date: 2026-09-17
-  week: 4
+- date: 2027-02-15
+  week: 5
+
+- date: 2027-02-16
+  week: 5
   title: "processes 3 / virtual memory 1"
   reading: "[VM](readings/vm.html) §1, 2.2, 3.1"
   slides_ref:
@@ -125,14 +131,11 @@
     *  virtual memory concept
     *  page table (start)
 
-
-- date: 2026-09-18
-  week: 4
-
-- date: 2026-09-21
+- date: 2027-02-17
   week: 5
+  lab: true
 
-- date: 2026-09-22
+- date: 2027-02-18
   week: 5
   title: virtual memory 2
   reading: "[VM](readings/vm.html) §2.1, 3.2"
@@ -148,12 +151,11 @@
     *  swapping
     *  mmap, linux /proc/$$/maps (start)
 
-- date: 2026-09-23
-  lab: true
+- date: 2027-02-19
   week: 5
 
-- date: 2026-09-24
-  week: 5
+- date: 2027-02-23
+  week: 6
   title: virtual memory 3 
   reading: "[VM](readings/vm.html) §2.1, 3.2"
   slides_ref:
@@ -164,10 +166,11 @@
 
     *  storing page tables in memory
 
-- date: 2026-09-25
-  week: 5
+- date: 2027-02-24
+  week: 6
+  lab: true
 
-- date: 2026-09-29
+- date: 2027-02-25
   week: 6
   title: virtual memory 4 
   reading: "[VM](readings/vm.html) §2.1, 3.2"
@@ -177,12 +180,11 @@
     *  pagetable assignment
     *  multi-level page tables
 
-- date: 2026-09-30
-  lab: true
+- date: 2027-02-26
   week: 6
 
-- date: 2026-10-01
-  week: 6
+- date: 2027-03-02
+  week: 7
   title: "virtual memory 5 / caches 1"
   reading: "[cache](readings/cache.html)"
   slides_ref:
@@ -194,18 +196,12 @@
 
     *  caching idea, locality
 
-- date: 2026-10-02
-  week: 6
 
-- date: 2026-10-06
+- date: 2027-03-03
   week: 7
-  no_class: true
-
-- date: 2026-10-07
   lab: true
-  week: 7
 
-- date: 2026-10-08
+- date: 2027-03-04
   week: 7
   title: caches 2
   reading: "[cache](readings/cache.html)"
@@ -213,22 +209,34 @@
   - caching-intro
   - caching-dm
   description: |
-   >  When the recording for this lecture was originally uploaded, audio was missing, this should be corrected as of 12 October.
-
    *  cache parameter exercises
    *  direct-mapped caches
         *  valid bits, tags
 
-
-- date: 2026-10-09
+- date: 2027-03-05
   week: 7
 
-
-- date: 2026-10-12
+- date: 2027-03-09
   week: 8
+  no_class: true
 
-- date: 2026-10-13
+- date: 2027-03-10
   week: 8
+  no_class: true
+
+- date: 2027-03-11
+  week: 8
+  no_class: true
+
+- date: 2027-03-12
+  week: 8
+  no_class: true
+
+- date: 2027-03-15
+  week: 9
+
+- date: 2027-03-16
+  week: 9
   title: caches 3
   reading: "[cache](readings/cache.html)"
   slides_ref:
@@ -236,19 +244,17 @@
   - caching-assoc
   - caching-code
   description: |
-   (drop deadline)
-
    *  direct-mapped cache access pattern
    *  set-associative caches
    *  replacement policies
    *  cache misses and C code (start)
 
-- date: 2026-10-14
-  week: 8
+- date: 2027-03-17
   lab: true
+  week: 9
 
-- date: 2026-10-15
-  week: 8
+- date: 2027-03-18
+  week: 9
   title: caches 3
   reading: "[cache](readings/cache.html)"
   slides_ref:
@@ -258,11 +264,12 @@
    *  cache misses and C code
    *  cache write policies (start)
 
-- date: 2026-10-16
-  week: 8
-
-- date: 2026-10-20
+- date: 2027-03-19
   week: 9
+
+
+- date: 2027-03-23
+  week: 10
   title: "TLB / threads"
   reading: "[cache](readings/cache.html)"
   slides_ref:
@@ -280,13 +287,12 @@
 
    *  (if time) start threading
 
-
-- date: 2026-10-21
-  week: 9
+- date: 2027-03-24
+  week: 10
   lab: true
 
-- date: 2026-10-22
-  week: 9
+- date: 2027-03-25
+  week: 10
   title: synchronization 1 --- reordering and locks
   reading: "[thread](readings/thread.html) §1.3-4, [pthreads](readings/pthreads.html) §1-2, [consistency](readings/consistency.html) §1-2, [sync](readings/sync.html) §1-2, 4, [pthreads](readings/pthreads.html) §3.1-2"
   slides_ref:
@@ -301,15 +307,12 @@
 
     *  locks
 
-
-- date: 2026-10-23
-  week: 9
-
-- date: 2026-10-26
+- date: 2027-03-26
   week: 10
 
-- date: 2026-10-27
-  week: 10
+
+- date: 2027-03-30
+  week: 11
   title: synchronization 2 --- barriers / deadlock 
   reading: "[sync](readings/sync.html) §8; [deadlock](readings/deadlock.html); [pthreads](readings/pthreads.html) §3.3"
   slides_ref:
@@ -321,12 +324,12 @@
     *  barriers
     *  deadlock
 
-- date: 2026-10-28
+- date: 2027-03-31
+  week: 11
   lab: true
-  week: 10
 
-- date: 2026-10-29
-  week: 10
+- date: 2027-04-01
+  week: 11
   title: synchronization 3 --- monitors, producer/consumer
   reading: "[sync](readings/sync.html) §5-7, [pthreads](readings/pthreads.html) §3.5"
   slides_ref:
@@ -340,23 +343,14 @@
     *  monitors
        *  solving producer/consumer problem
 
-- date: 2026-10-30
-  week: 10
-
-- date: 2026-11-02
+- date: 2027-04-02
   week: 11
 
-- date: 2026-11-03
-  week: 11
-  no_class: true
+- date: 2027-04-05
+  week: 12
 
-
-- date: 2026-11-04
-  lab: true
-  week: 11
-
-- date: 2026-11-05
-  week: 11
+- date: 2027-04-06
+  week: 12
   title: transactions / networking 1
   reading: "[sync](readings/sync.html) §9, [protocols](readings/protocols.html) §1-2"
   slides_ref:
@@ -374,10 +368,11 @@
     *  connections atop mailbox model
     *  names and addresses
 
-- date: 2026-11-06
-  week: 11
+- date: 2027-04-07
+  week: 12
+  lab: true
 
-- date: 2026-11-10
+- date: 2027-04-08
   week: 12
   reading: "[security](readings/sec.html) §1-3"
   title: networking 2
@@ -395,20 +390,39 @@
         *  DNS
     *  (briefly) HTTP, network address translation
 
-- date: 2026-11-11
+- date: 2027-04-09
   week: 12
+
+
+- date: 2027-04-13
+  week: 13
+  reading: "[security](readings/sec.html) §1-3"
+  title: networking 2
+  reading: "[protocols](readings/protocols.html) §1-6"
+  slides_ref:
+  - network
+  description: |
+    *  example: a frame
+       *  layers (link, network, transport)
+    *  IP
+       *  addresses (v4, v6)
+       *  routers
+    *  port numbers and UDP
+    *  mapping between addresses and names/other addresses:
+        *  DNS
+    *  (briefly) HTTP, network address translation
+
+- date: 2027-04-14
+  week: 13
   lab: true
 
-- date: 2026-11-12
-  week: 12
+- date: 2027-04-15
+  week: 13
   title: secure channels 1
   slides_ref:
   - network
   - secure
   description: |
-   >  More clearly worked out versions of the network address translation exercises can
-   >  be found [in the slides](https://www.cs.virginia.edu/~cr4bd/3130/F2026/slides/network.html#/nat-exercise-1)
-
    *  network address translation exercise
    *  cryptography
        *  symmetric encryption
@@ -417,11 +431,12 @@
    *  replay attacks
    *  public key infrastructure
 
-- date: 2026-11-13
-  week: 12
-
-- date: 2026-11-17
+- date: 2027-04-16
   week: 13
+
+
+- date: 2027-04-20
+  week: 14
   title: pipelining 1
   reading: "[processors](readings/processors.html) §1-3"
   slides_ref:
@@ -436,12 +451,12 @@
    *  pipelining tradeoffs
    *  hazards (start)
 
-- date: 2026-11-18
-  week: 13
+- date: 2027-04-21
+  week: 14
   lab: true
 
-- date: 2026-11-19
-  week: 13
+- date: 2027-04-22
+  week: 14
   title: pipelining 2
   reading: "[processors](readings/procesors.html) §2-3"
   slides_ref:
@@ -456,14 +471,14 @@
 
     *  idea of multiple issue + out-of-order
 
-- date: 2026-11-20
-  week: 13
-
-- date: 2026-11-23
+- date: 2027-04-23
   week: 14
 
-- date: 2026-11-24
-  week: 14
+- date: 2027-04-26
+  week: 15
+
+- date: 2027-04-27
+  week: 15
   title: out-of-order 1
   reading: "[processors](readings/procesors.html) §2-3"
   slides_ref:
@@ -473,19 +488,11 @@
     *  instruction queues, dispatch
     *  execution units
 
-- date: 2026-11-25
-  week: 14
-  no_class: true
+- date: 2027-04-28
+  week: 15
+  lab: true
 
-- date: 2026-11-26
-  week: 14
-  no_class: true
-
-- date: 2026-11-27
-  week: 14
-  no_class: true
-
-- date: 2026-12-01
+- date: 2027-04-29
   week: 15
   title: side channels
   slides_ref:
@@ -494,13 +501,14 @@
     *  side channels generally
     *  side channels in the cache
 
-
-- date: 2026-12-02
+- date: 2027-04-30
   week: 15
-  lab: true
 
-- date: 2026-12-03
-  week: 15
+- date: 2027-05-03
+  week: 16
+
+- date: 2027-05-04
+  week: 16
   title: meltdown/spectre
   slides_ref:
   - spectre
@@ -508,20 +516,6 @@
     *  meltdown:
         *  speculation past a priv/protection fault
     *   spectre
-        *   speculation past a bounds chcek
-        *   using cache side-channels
+        *  speculation past a bounds chcek
+        *  using cache side-channels
         *  spectre mitigations, briefly
-
-- date: 2026-12-04
-  week: 15
-
-- date: 2026-12-08
-  week: 16
-  description: |
-   * [notes](recordings/20261208-notes.txt)
-
-- date: 2026-12-18
-  title: final exam
-  description: |
-    *  9AM-12PM, Rice 130
-    *  retakes on paper of existing tests

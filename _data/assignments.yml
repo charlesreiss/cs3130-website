@@ -1,20 +1,22 @@
 - name: make
   lab: true
   page: labhw/make.html
-  open: 2026-08-27
-  due: 2026-09-02
+  due: 2027-01-27
   submit_file: Makefile
+  tentative: true
 
 - name: permissions
   lab: true
   page: labhw/permissions.html
   submit_file: permissions-lab.tar
-  due: 2026-09-09
+  due: 2027-02-03
+  tentative: true
 
 - name: warmup
-  open: 2026-08-27
-  due: 2026-09-11
+  open: 2027-01-22
+  due: 2027-02-05
   page: labhw/warmup.html
+  tentative: true
   grade_describe: |
     When the output below indicates "not yet graded" that means your output did not match
     something the autograder recognized. Usually, this means something is wrong, but we
@@ -29,18 +31,19 @@
 - name: fork lab
   short_name: fork-lab
   lab: true
+  tentative: true
   page: labhw/fork-lab.html
   submit_files:
   - "my_system.c"
   - "*.c"
-  due: 2026-09-16
+  due: 2027-02-10
 
 - name: test 1
   short_name: test1
   test: true
-  released: 2026-09-17
-  due: 2026-09-21
-  missing-if-no-feedback: true
+  released: 2027-02-11
+  due: 2027-02-15
+  missing-if-no-feedback: false
   topics:
   - makefiles
   - permissions
@@ -49,16 +52,18 @@
 - name: empty loop
   short_name: emptyloop
   lab: true
+  tentative: true
   page: labhw/emptyloop.html
-  due: 2026-09-23
+  due: 2027-02-17
   submit_files:
   - "*.png"
   - "*.pdf"
   - "*.txt"
 
 - name: timing
-  due: 2026-09-25
+  due: 2027-02-19
   page: labhw/timing.html
+  tentative: true
   grade_describe: |
     This assignment will be mostly hand-graded (since a lot of it is hard to check automatically),
     so there will probably not that much useful automated output below.
@@ -78,12 +83,14 @@
   page: labhw/vm-explore.html
   short_name: vmexplore
   lab: true
+  tentative: true
   submit_file: "lab.c"
-  due: 2026-09-30
+  due: 2027-02-24
 
 - name: fork HW
   short_name: fork
   page: labhw/fork.html
+  tentative: true
   grade_describe: |
     If all tests fail/do not run, it may be because:
     <ul><li>you included a `main()` function that interferes with our testing code,
@@ -91,7 +98,7 @@
     <li>your code crashes due to a memory error (see section 3.1 of the assignment for advice on checking for this locally)
     </ul>
   submit_file: "fork_run.c"
-  due: 2026-10-02
+  due: 2027-02-26
 
 - name: sync games
   lab: true
@@ -99,25 +106,16 @@
   page: labhw/sync.html
   comments: needs changes for in-person?
   comments: need .php stuff
-  missing-if-no-feedback: true
-  due: 2026-10-07
-
-- name: test 2
-  short_name: test2
-  test: true
-  released: 2026-10-08
-  due: 2026-10-12
-  missing-if-no-feedback: true
-  topics:
-  - fork, waitpid, dup2
-  - virtual memory
+  missing-if-no-feedback: false
+  due: 2027-03-03
 
 - name: pagetable part 1
   short_name: pagetable1
   comment: no introducing lab
   page: labhw/pagetable.html
+  tentative: true
   portion: 0.25
-  due: 2026-10-09
+  due: 2027-03-04
   grade_describe: |
     Note that the results below include many tests which aren't part of the grade for part 1.
   submit_files:
@@ -131,22 +129,33 @@
   - "*.txt"
   - "*.gz"
 
+- name: test 2
+  short_name: test2
+  test: true
+  released: 2027-03-15
+  due: 2027-03-17
+  missing-if-no-feedback: false
+  topics:
+  - fork, waitpid, dup2
+  - virtual memory
 
 - name: cache exercises
   short_name: cachelab
   old_page: labhw/memoize.html
   page: labhw/cache-lab.html
   lab: true
-  due: 2026-10-14
-  missing-if-no-feedback: true
+  tentative: true
+  due: 2027-03-17
+  missing-if-no-feedback: false
 
 - name: pagetable 2 (pre code review)
   short_name: pagetable2
   page: labhw/pagetable.html
   portion: 0.25
-  open: 2026-10-01
-  due: 2026-10-21
-  due_exact: 2026-10-21 15:29:59
+  tentative: true
+  open: 2027-03-01
+  due: 2027-03-24
+  due_exact: 2026-03-24 15:29:59
   pre_lab: true
   no_late: true
   no-late: true
@@ -182,13 +191,15 @@
 
 - name: code reviews
   lab: true
+  tentative: true
   short_name: codereview
   page: labhw/code-review.html
   comments: needs submission site link correction
-  missing-if-no-feedback: true
-  due: 2026-10-21
+  missing-if-no-feedback: false
+  due: 2027-03-24
 
 - name: pagetable 3 (post code review)
+  tentative: true
   short_name: pagetable3
   comment: no introducing lab
   comment: connected to code review lab
@@ -197,7 +208,7 @@
   comment: requires arbitrary multiple submission
   page: labhw/pagetable.html
   portion: 2.0
-  due: 2026-10-28
+  due: 2027-03-26
   grade_describe: |
     Selected notes on interpreting our testing output below <small>(updated 9 March)</small>:
     <ul>
@@ -235,15 +246,15 @@
   submit_files:
   - "*.c"
   - "performance.txt"
-  due: 2026-10-28
+  due: 2027-03-31
 
 
 - name: test 3
   short_name: test3
   test: true
-  released: 2026-10-29
-  due: 2026-11-02
-  missing-if-no-feedback: true
+  released: 2027-04-01
+  due: 2027-04-05
+  missing-if-no-feedback: false
   topics:
   - set-associative caches
   - TLBs
@@ -252,6 +263,7 @@
 - name: TLB
   short_name: tlb
   comment: no introducing lab
+  tentative: true
   page: labhw/tlb.html
   submit_files:
   - "*.c"
@@ -265,10 +277,12 @@
     <li>If you're failing the "correct sequence of translate() calls" test, this could be because you call translate() too many/few times in some cases,
         or because you evict the wrong entry sometimes.
     </ul>
-  due: 2026-11-02
+  due: 2027-04-02
+
 - name: pthreads (dining philosophers) 
   lab: true
   short_name: pthreads
+  tentative: true
   page: labhw/dp.html
   comments: needs changes for in-person
   comments: "FIXME: HAS TA CHECK OFF"
@@ -280,13 +294,13 @@
   - dp-arb.c
   - dp-rh.c
   - dp-backoff.c
-  due: 2026-11-04
+  due: 2027-04-07
 
 
 - name: life
   short_name: life
   page: labhw/life.html
-  due: 2026-11-06
+  due: 2027-04-09
   submit_file: "life-parallel.c"
   comment: may need skeleton code to be modified
   comment: adjust skeleton code to avoid workarounds
@@ -297,32 +311,35 @@
 
 - name: networking
   lab: true
+  tentative: true
   page: labhw/networking.html
   submit_file: "*.c"
-  due: 2026-11-11
+  due: 2027-04-14
 
 - name: pool
   short_name: pool
   page: labhw/pool.html
+  tentative: true
   submit_files:
   - "*.c"
   - "*.h"
-  due: 2026-11-13
+  due: 2027-04-16
 
 - name: secure channels lab
   lab: true
+  tentative: true
   short_name: securechannel
   removed_page: labhw/signatures.html
   page: labhw/secure-channel.html
-  due: 2026-11-18
+  due: 2027-04-21
   submit_file: attack.c
 
 - name: test 4
   short_name: test4
   test: true
-  released: 2026-11-19
-  due: 2026-11-23
-  missing-if-no-feedback: true
+  released: 2027-04-22
+  due: 2027-04-26
+  missing-if-no-feedback: false
   topics:
   - deadlock
   - monitors
@@ -335,27 +352,28 @@
   page: labhw/side-channel.html
   submit_file: "lab.c"
   missing-if-no-feedback: false
-  due: 2026-12-02
+  due: 2027-04-28
 
 - name: OOO
   short_name: OOO
   page: labhw/ooo-exercise.html
-  due: 2026-12-04
+  tentative: true
+  due: 2027-04-28
   feedback: "extracted*,autograder*"
   xxx-no-late: true
-  missing-if-no-feedback: true
+  missing-if-no-feedback: false
 
 - name: test 5
   short_name: test5
   test: true
-  released: 2026-12-04
-  due: 2026-12-08
-  missing-if-no-feedback: true
+  released: 2027-04-29
+  due: 2027-05-03
+  missing-if-no-feedback: false
   topics:
   - pipelining
   - out-of-order
   - side channels
-  - Spectre
+  - (depending on lecture) Spectre
 
 - name: pipeline
   short_name: pipeline
@@ -364,7 +382,6 @@
   missing-if-no-feedback: false
   tentative: true
   due_message: (previous semester homework; not currently planned)
-
 
 - name: C++ OR templates
   short_name: cpp
