@@ -14,3 +14,5 @@ gem "nokogiri", "~> 1.12"
 gem "jekyll-pandoc", "~> 2.0"
 
 gem "pandoc-ruby", "~> 2.1"
+
+gem "bigdecimal"

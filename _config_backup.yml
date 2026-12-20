@@ -13,10 +13,10 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: CS 3130 Fall2026
+title: CS 3130 Spring 2027
 author: Charles Reiss
 email: creiss@virginia.edu
-baseurl: "/cs3130-website-backup/F2026" # the subpath of your site, e.g. /blog
+baseurl: "/cs3130-website-backup/S2027" # the subpath of your site, e.g. /blog
 url: "https://kytos02.cs.virginia.edu" # the base hostname & protocol for your site, e.g. http://example.com
 
 #plugins:
@@ -52,10 +52,10 @@ exclude:
 include:
   - 'slides-quarto/**'
 
-destination: /var/www/html/cs3130-website-backup/F2026
-submit_site: "https://kytos02.cs.virginia.edu/cs3130-fall2026/submit/"
-quiz_site: "https://kytos02.cs.virginia.edu/cs3130-fall2026/quizzes/"
-ohq_site: "https://kytos02.cs.virginia.edu/cs3130-fall2026/ohq/"
+destination: /var/www/html/cs3130-website-backup/S2027
+submit_site: "https://kytos02.cs.virginia.edu/cs3130-spring2027/submit/"
+quiz_site: "https://kytos02.cs.virginia.edu/cs3130-spring2027/quizzes/"
+ohq_site: "https://kytos02.cs.virginia.edu/cs3130-spring2027/ohq/"
 kytos: "kytos02.cs.virginia.edu"
 katex: "https://www.cs.virginia.edu/~cr4bd/katex"
 
