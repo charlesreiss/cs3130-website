@@ -3,13 +3,6 @@ title: Policies
 index_title: Policies
 ...
 
-<div class="changelog">
-Changelog:
-
-*  24 Sep 2026: update "tasks" section to be consistent with rest of course with respect to tests
-*  8 Dec 2026: update description of final exam being retakes to match what we are actually doing
-</div>
-
 # Logistics
 
 ## Meetings
@@ -25,8 +18,8 @@ You will be asked to
 - Participate in lab
     - Each lab has milestones that need to be reached for full credit.
     - Most labs will permit/encourage collaboration (in contrast to homeworks/quizzes). If you collaborate with a partner on a lab, all partners should contribute.
-    - For most labs, we will allow either submission via the submission site *or* in-person lab check-off with a TA. When labs are checked off in-person, we will be less strict about checking for completion/correctness since the TA will know more about how much time you spent on the lab.
-    - Some labs must be completed during the lab time and checked off with a TA, primarily for logistical reasons.
+    - For some labs, we will allow either submission via the submission site *or* in-person lab check-off with a TA. When labs are checked off in-person, we will be less strict about checking for completion/correctness since the TA will know more about how much time you spent on the lab.
+    - Some labs must be completed during the lab time and checked off with a TA.
     - If you have a reason you cannot attend lab (illness, etc.), please let us know about your situation and we'll make some accommodation.
 - Do homework
     - Each homework is an individual assignment unless otherwise announced.
@@ -59,8 +52,8 @@ Task | Weight | Comments
 -----|--------|-----------------------------------------------------------------
 Quizzes | 5% | Drop lowest score
 Labs    | 10% |
-Homeworks | 35% |
-Tests | 50% | 
+Homeworks | 25% |
+Tests | 60% | 
 
 
 Your final grade is computed based on the percentage of points you have earned and then converted to a letter grade. At the end of the semester, we will decide on a mapping from points to letter grades based on the actual difficulty of homeworks, exams, etc. This mapping will give at least a D- for a 60.0%,  at least a C- for a 70.0%, at least a B- for an 80.0%, and at least a A- for a 90.0%.
