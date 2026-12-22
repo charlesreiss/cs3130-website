@@ -3,24 +3,15 @@ title: Compilation, Linking, Libraries
 author: Charles Reiss
 ...
 
-<div class="changelog">
-Changelog:
-
-*  17 Jan 2024: merge text previously in "glossary" under makefiles into here; mention explicitly that standard library is linked by default
-*  20 Jan 2025: note re: clang availabiity
-*  21 Jan 2025: adjust note re: clang availability
-*  27 Jan 2026: reference Dive Into Systems a alternate reference
-</div>
-
 # (review?) `clang`/`gcc` modes
 
->  Note: to enable using clang on portal, you can run `module load gcccore/13.2.0 clang`
+>  Note: to enable using clang on portal, you can run `module load clang-llvm`
 
 The `clang` program (or the `gcc` or `cc` programs, which work essentially the same way)
 can perform assembly, linking, and compilation, depending on how it is invoked:
 
 *  compile only: `clang -S foo.c` --- compile the source file `foo.c` into the assembly file `foo.s`. Note that this also uses any files `foo.c` #includes.
-*  assemble only: `clang -c foo.s` --- assemble `foo.s` into the object file `foo.o`
+*  assemble only: `clang -c foo.s` --- assemble `foo.s` into the object file (see glossary below) `foo.o`
 *  link only (executable): `clang foo.o bar.o quux.o` --- link the object files `foo.o`, `bar.o`, and `quux.o` into an executable `a.out`^[This is the default name on Unix-like systems; on native Windows, it may be a.exe.]. By default this also links in the *standard library* (which contains functions like `printf` and `malloc`) to the executable.
 *  link only (shared library): `clang -shared foo.o bar.o quux.o` --- link the object files `foo.o`, `bar.o`, and `quux.o` into a shared library `a.out`
 
@@ -121,14 +112,19 @@ If `libfoo.so` is not placed in one these directories, then you will need to:
 # Glossary
 
 Header File
-:   A file (`.h` for C; `.h`, `.hpp`, `.H` or `.hh` for C++) that provides 
+:   A file (`.h` for C; `.h`, `.hpp`, `.H` or `.hh` or no extension for C++) that provides 
     
     - the signatures of functions, but not their definitions
     - the names and types of global variables, but not where in memory they go
     - `typedef`s and `#define`s
 
 Object File
-:   A file (`.o` on most systems, `.obj` on Windows) that contains assembled binary code in the target ISA, with metadata to allow the linker to place it in various locations in memory depending on what other files it is linked with.
+:   A binary-format file (`.o` on most systems, `.obj` on Windows) that contains assembled machine code and data, with metadata to allow the linker to combine it with the other files it will be linked with.
+
+    Most commonly, this metadata includes a _symbol table_, that identifies the location of each label in the original assembly, and a _relocation table_ which identifies parts of the machine code that the linker will need to change to reference other files.
+
+    Since most systems place machine code and data in separate places in memory, most object files are divided into multiple "sections", so the linker can separately
+    choose where to put machine code and object code when producing a combined executable or shared library.
 
 Standard Library
 :   A *library* to which every program is linked by default.
@@ -138,6 +134,22 @@ Standard Library
 
 Static Library
 :   A file (`.a` on most Unix-like systems, `.lib` on Windows) that contains one more more *object files* together with metadata needed to connect them into a running code system by the *linker*. This compile-time linkage means that each executable has its own copy of the library stored internally to the file, without external dependencies.
+
+    On Linux, `.a` files are an archive containing `.o` files, with the addition of an index to help the linker identify which `.o` files are useful. So, on Linux, linking a `.a`
+    file behaves similarly to including the `.o` files used to create it in the executable.
+
+Shared Library or Dynamic Library
+:   A library that is stored seprately from the executables (or other libraries) that use it.
+
+    When an executable that uses a shared library runs, it finds a copy of the library in a separate file and loads it into memory.
+    Some of the work that would normally be done by the linker in producing an executable is instead done as part of this loading.
+
+    Although it would be possible for shared libraries to have the same format as static libraries, for efficiency, shared libraries
+    are setup differently: the linker combines the object files making up the shared library in advance, so they can be quickly
+    loaded in a small number of chunks. Also, when creating an executable, the linker usually converts calls
+    to shared libraries to use a lookup table (filled in when the library is loaded). By using this lookup table (which Linux calls
+    a "global offset table"), the linker does not have to edit each call individually when the library is loaded.
+
 
 Source File
 :   A file (`.c` for C, `.cpp`, `.C`, or `.cc` for C++) that provides
