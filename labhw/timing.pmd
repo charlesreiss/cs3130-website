@@ -3,12 +3,6 @@ title: timing homework
 author: Charles Reiss
 ...
 
-<div class="changelog">
-Changelog:
-
-*  4 Feb 2026: clarify why `__asm__ ("")` prevents some optimizations
-</div>
-
 {.exercise ...}
 1.  Write a program `gettimings` in C and/or assembly to take measurements needed to estimate the time required for each of the scenarios below
     (under the heading "[Scenarios to time](#scenarios)").
@@ -18,17 +12,18 @@ Changelog:
 
 2.  Run your program and collect the data it outputs.
 
-3.  Create a file called `timings.txt` with a single overall time estimate for each of the eight scenarios.
+3.  Create a file called `timings.txt` containing:
 
-    Your overall time estimates *must* comply the requirements below (under "[Requirements for time estimates](#estimates)").
-
-3.  If you needed to do any calculations on
-    your program's output to get those time estimates (e.g. averages, subtracting something),
-    then also include in `timings.txt`:
-
-    *  the data output by your program you used to produce the estimates (or a reference to .txt or .csv file containing that output), and
-    *  a description of the calculations you performed on your program's output to get the overall estimates
-
+    *  single overall time estimate and estimate of the measurement error/precision for each the eight scenarios below.
+       Your overall time and measurement error/precision estimates *must* comply the requirements below (under "[Requirements for time estimates](#estimates)").'
+    *  the relevant output of your program used to compute the time estimates and consistency measurement,
+       and a description of any calculations you performed on that output
+       *  if your program's output is large, you may instead reference a .txt or .csv file that you submit in addition
+          to timings.txt
+    *  a description of the machine you obtained measurements on, including:
+       *  if it is a CS department machine, it's name (example: portal03);
+       *  the OS it was running (including verison);
+       *  what model processor it has;
 
 3.  Produce a `Makefile` whose default target (the one run by `make`) will compile and link your `gettimings` program.
 
@@ -58,10 +53,17 @@ Changelog:
 
 # Requirements for time estimates {#estimates}
 
-The overall time estimates you report must:
+The overall time estimates and measurement error estimates you report must:
 
-*  have been produced using a program compiled with some optimizations enabled (at least `-Og` or `-O1` or `-Os` or similar) to avoid timing the very awkward assembly clang or gcc generate when
-   all optimizations are disabled;
+*  include units such as nanoseconds or clock cycles;
+
+*  be based on measuring at least 20 instances of the each scenario;
+
+*  be based on measuring enough instances that a reasonable error estimate is less than 50% of the overall time estimate;
+
+*  have been produced using a program compiled with some optimizations enabled (at least `-Og` or `-O1` or `-Os` or similar)
+   to avoid timing the very awkward assembly clang or gcc generate when all optimizations are disabled;
+
 *  make an attempt to account for any measurement overhead (that is, the time unintentionally included in raw timings not used to do the task being timed but instead to
    obtain clock measurements, setup the task, etc.) for operations that take a short amount of time (like the first several scenarios).
 
@@ -70,8 +72,6 @@ The overall time estimates you report must:
 
    Note that you must account for measurement overhead for the first scenario (function call) as well as others, so it is not sufficient to just subtract the time for scenario 1 from the
    other scenarios.
-
-*  be based on measuring multiple instances of the each scenario to obtain your estimate for that scenario (to limit the impact of variation in system performance on your estimates)
 
 # Hints
 
@@ -130,21 +130,49 @@ where `__int64` is most likely the same as a `long` on 64-bit Linux. The cycle c
 On systems with variable clock rates used for running instructions, often the time stamp counter will be based on clock cycles
 of a special constant rate clock rather than the clock used by each core to run instructions.
 
-## Obtaining and consolidating multiple measurements
+## Common causes of measurement variation
 
 There are several reasons why measurements will not be consistent:
 
-*  code or data may be loaded into memory and caches the first time it is run;
-*  processors may vary the clock rate they used for executing instructions (based on, e.g., temperature or power saving goals);
-*  other things on the system may interfere (for example, the operating system handling exceptions or moving the timing program to another core)
+*  code or data may be loaded into memory and caches the first time it is run. This can be mitigated by deliberately discarding some
+   "warmup" measurements.
+*  processors may vary the clock rate they used for executing instructions (based on, e.g., temperature or power saving goals).
+   On systems for which you have administrator access, you can usual configure the system to use a fixed clock rate.
+*  other things on the system may interfere (for example, the operating system handling exceptions or moving the timing program to another core).
+   Sometimes this can be mitigated by shutting unneeded programs and services off and/or by configuring the operating system
+   to run the thing you are measuring on a separate core or socket.
 
-To mitigate this, usually one would:
+We primarily expect you to deal with these inconsistencies by consolidating multiple measurements (as described in the next section),
+but you may have better/easier results if you can mitigate some of the problems more directly.
 
-*  take **many** timings and then compute an average and/or minimum and/or standard deviation and/or other statistics of your raw measurements
-*  time a loop with many iterations of the event and divide the time
-*  take timings after a significant number of "warmup" runs to allow the processor to load data into caches and decide on a hopefully stable clock speed
+## Consoidating multiple measurements
 
-(For how many timings, a possible rule of thumb is to take at least enough timings to take half a second of real time.)
+There are (at least) two different goals you can choose from consolidating measurements:
+
+1.  to measure the "normal" time the operation takes, including interference from variation on the machine;
+2.  to measure the time the operation takes in the best case, excluding any interference from variation or bad luck;
+
+For (1), it would make sense to take the mean or median of your measurements as your estimate. Note that it will frequently
+be the case that your measurements will have very high outliers from other things running on the machine (like "15, 17, 18, 1000493, 14, 18, ...").
+These outliers will mean that you'll need many more measurements to get a consistent mean than a consistent median.
+
+For (2), it would make sense to take the minimum or something similar.
+
+## Estimating estimate error
+
+One way to see how consistent your time estimate is would be to obtain multiple time estimates: perform
+all the measurements and calculation several times and report how consistent they are. For example, if you
+took the median of 10000 measurements; obtain 9 more sets of 10000 measurements and compute the median of each of
+those, then report the range of medians obtained (or perhaps the standard deviation or
+[median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of those medians).
+
+If you want to avoid taking extra "useless" measurements and are obtaining an estimate using something like
+the mean or median, then one statistical technique you can use is [bootstrapping](https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29):
+say you start with 100000 measurements. Rather than obtaining 100000 new real measurements several times,
+you can "resample" those into 10000 synthetic measurements: 100000 times, select a random number 1 to 100000,
+and add that index real measurement into the synthetic sample. (Note that we deliberately
+allow duplicates.) Ideally, you'd do this a hundred or more times (with a computer program)
+and report something like the range in which 95% of the estimates from the resampled data fall.
 
 ## Avoiding measurement overhead
 
