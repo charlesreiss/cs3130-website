@@ -11,6 +11,7 @@
   submit_file: permissions-lab.tar
   due: 2027-02-03
   tentative: true
+  attendance: true
 
 - name: warmup
   open: 2027-01-22
@@ -108,6 +109,7 @@
   comments: need .php stuff
   missing-if-no-feedback: false
   due: 2027-03-03
+  attendance: true
 
 - name: pagetable part 1
   short_name: pagetable1
@@ -197,6 +199,7 @@
   comments: needs submission site link correction
   missing-if-no-feedback: false
   due: 2027-03-24
+  attendance: true
 
 - name: pagetable 3 (post code review)
   tentative: true
@@ -247,7 +250,7 @@
   - "*.c"
   - "performance.txt"
   due: 2027-03-31
-
+  attendance: true
 
 - name: test 3
   short_name: test3
