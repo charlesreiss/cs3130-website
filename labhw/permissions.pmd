@@ -3,23 +3,15 @@ title: Permissions
 author: Luther Tychnoviech with modifications by Charles Reiss
 ...
 
-<div class="changelog">
-Changelog:
-
-* 2026-09-17: fixup answer sheet link to go to correct semester URL
-</div>
-
 Creating, renaming, removing, opening, reading from, writing to, and executing files can only be done the operating system.
 As such, the OS gets to decide when to approve a request to do one of these things and when to reject it.
 Although not all OSs use the same system, the POSIX standard defines a set of file permissions that are commonly used.
 
 {.exercise ...}
-Work, ideally with a partner^[If you don't work with a partner, you may use the username "nobody" in place of what would
-be your partner's username. But you won't be able to verify that some of your permissions settings work, which is why
-I would very strongly recommend having a partner.], to achieve the following:
+Work **with a partner** (TAs should help you find a partner, if needed) to achieve the following:
 
 1. Answer the first question about converting from a letter permission to numeric permission or vice-versa
-   on the [answer sheet](https://kytos02.cs.virginia.edu/cs3130-fall2026/quizzes/quiz.php?qid=permissions-answer-sheet).
+   on the [answer sheet](https://kytos02.cs.virginia.edu/cs3130-spring2027/quizzes/quiz.php?qid=permissions-answer-sheet).
 1. Create a directory in `/localtmp` on the portal machines. (`/bigtemp` will not work, it does not support ACLs.)
    Do each of the following steps in that directory.
 1. Make sure the directory is accessible to your partner. Use `chmod` or `setfacl` to set permissions on the directory.
@@ -47,15 +39,13 @@ I would very strongly recommend having a partner.], to achieve the following:
   (See the section of the reading on executable text files.)
 
 1. Determine which of the following are possible after creating a file `xyxxy` and setting its permissions. Write your answers
-   with a brief explanation on the [answer sheet](https://kytos02.cs.virginia.edu/cs3130-spring2026/quizzes/quiz.php?qid=permissions-answer-sheet).
+   with a brief explanation on the [answer sheet](https://kytos02.cs.virginia.edu/cs3130-spring2027/quizzes/quiz.php?qid=permissions-answer-sheet).
     a. `cat xyxxy`{.bash} works but `echo 'hi' >> xyxxy`{.bash} does not
     a. `echo hi >> xyxxy`{.bash} works but `cat xyxxy`{.bash} does not
     a. `./xyxxy`{.bash} works but `cat xyxxy`{.bash} does not
     a. `./xyxxy`{.bash} works but `echo hi >> xyxxy`{.bash} does not
 
-1. Either:
-    a. check off your lab completion with a TA, or
-    a. from your home directory, run `tar --acls -cvf permissions-lab.tar BASE-DIRECTORY` where `BASE-DIRECTORY` is the directory you created for everything in the lab. Then upload `permissions-lab.tar` to the submission site.
+1. Check off your lab completion with a TA.
 {/}
 
 
